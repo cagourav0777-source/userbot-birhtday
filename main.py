@@ -24,6 +24,9 @@ app = Client(
     session_string=STRING_SESSION,
 )
 
+# Reply-trigger state (chat_id -> asyncio.Event)
+WAITING_FOR_REPLY = {}
+
 INTRO_STEPS = [
     (12, "Connecting to Bestie Server... 📡"),
     (9,  "Collecting memories & inside jokes... 45% 🗂️"),
@@ -100,13 +103,28 @@ SPOILER_MESSAGE = (
     "ᴛʀᴇᴀᴛ ᴘᴇɴᴅɪɴɢ ʜᴀɪ ʏᴀᴀᴅ ʀᴀᴋʜɴᴀ! 🍕✨ ||"
 )
 
-# Phase 5: Live Chudail Scanner Animation
 SCAN_STEPS = [
     "`[▓░░░░] 20%` sᴄᴀɴɴɪɴɢ ᴛᴀɴᴜ...",
     "`[▓▓░░░] 45%` ᴄʜᴇᴄᴋɪɴɢ ᴅɪᴍᴀᴀɢ... `ɴᴏᴛ ғᴏᴜɴᴅ` 😂",
     "`[▓▓▓░░] 70%` ᴅʀᴀᴍᴀ ʟᴇᴠᴇʟ... `99%` 🔥",
     "`[▓▓▓▓░] 90%` ᴠɪʙᴇ & ғʀɪᴇɴᴅsʜɪᴘ... `ᴛᴏᴘ ᴛɪᴇʀ` ✨",
     "`[▓▓▓▓▓] 100%` ʀᴇsᴜʟᴛ: `ᴄᴇʀᴛɪғɪᴇᴅ ᴄʜᴜᴅᴀɪʟ 🏅`\nʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴀɴᴜ!",
+]
+
+JHOOTH_STEPS = [
+    "ᴛᴜ ʙᴀʜᴜᴛ ᴍᴀᴛᴜʀᴇ, sᴇʀɪᴏᴜs ᴀᴜʀ sᴀᴍᴀᴊʜᴅᴀᴀʀ ʜᴀɪ...",
+    "ᴛᴜ ʙᴀʜᴜᴛ ᴍᴀᴛᴜʀᴇ, sᴇʀɪᴏᴜs ᴀᴜʀ...",
+    "ᴛᴜ ʙᴀʜᴜᴛ ᴍᴀᴛᴜʀᴇ...",
+    "...sᴏʀʀʏ, ᴊʜᴏᴏᴛ ɴᴀʜɪ ʙᴏʟ ᴘᴀʏᴀ 😂",
+    "...sᴏʀʀʏ, ᴊʜᴏᴏᴛ ɴᴀʜɪ ʙᴏʟ ᴘᴀʏᴀ 😂\nʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴄʜᴜᴅᴀɪʟ! 👑",
+]
+
+FIREWORK_STEPS = [
+    "🌌 🌌 🌌 🌌 🌌\n🌌 🌌 🚀 🌌 🌌",
+    "🌌 🌌 🚀 🌌 🌌\n🌌 🌌 ✨ 🌌 🌌",
+    "✨ 🎆 💥 🎆 ✨\n🌌 ✨ 🎂 ✨ 🌌",
+    "🎉 ✨ 🎆 ✨ 🎉\n✨ 🎂 👑 🎂 ✨\nʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴀɴᴜ!",
+    "🎆 🎉 ✨ 🎉 🎆\nʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴄʜᴜᴅᴀɪʟ 👑🎂",
 ]
 
 
@@ -118,26 +136,76 @@ async def sleep_until(target_dt: datetime):
         await asyncio.sleep(min(remaining, 15.0))
 
 
+@app.on_message(filters.private & filters.text & ~filters.regex(r"^\."))
+async def handle_password_reply(client: Client, message: Message):
+    chat_id = message.chat.id
+    if chat_id not in WAITING_FOR_REPLY:
+        return
+
+    txt = message.text.strip().lower()
+    if txt in ("haan", "ha", "haa", "yes", "y", "hn"):
+        event = WAITING_FOR_REPLY.pop(chat_id)
+        await message.reply_text("✅ ᴀᴄᴄᴇss ɢʀᴀɴᴛᴇᴅ! ᴄᴏɴғᴇssɪᴏɴ sᴀᴠᴇᴅ ғᴏʀᴇᴠᴇʀ 😂")
+        event.set()
+    elif txt in ("nahi", "no", "na", "nope", "n", "nhi"):
+        await message.reply_text("ᴊʜᴏᴏᴛ ʙᴏʟɴᴀ ʙᴀɴᴅ ᴋᴀʀ 😒 sᴀᴄʜ ʟɪᴋʜ, ᴛᴀʙʜɪ ᴜɴʟᴏᴄᴋ ʜᴏɢᴀ!")
+
+
 async def send_bonus_finale(client: Client, chat_id: int):
-    # Live Chudail Scanner
+    # 1. Live Chudail Scanner (3 sec slow edits)
     scan_msg = await client.send_message(
         chat_id, SCAN_STEPS[0], parse_mode=enums.ParseMode.MARKDOWN
     )
     for step in SCAN_STEPS[1:]:
-        await asyncio.sleep(1.5)
+        await asyncio.sleep(3)
         try:
             await scan_msg.edit_text(step, parse_mode=enums.ParseMode.MARKDOWN)
         except Exception:
             pass
 
-    # Fun Birthday Poll
-    await asyncio.sleep(2)
+    # 2. Backspace / Jhooth Animation (3 sec slow edits)
+    await asyncio.sleep(3)
+    jhooth_msg = await client.send_message(chat_id, JHOOTH_STEPS[0])
+    for frame in JHOOTH_STEPS[1:]:
+        await asyncio.sleep(3)
+        try:
+            await jhooth_msg.edit_text(frame)
+        except Exception:
+            pass
+
+    # 3. Fun Birthday Poll
+    await asyncio.sleep(3)
     await client.send_poll(
         chat_id,
         question="ʙɪʀᴛʜᴅᴀʏ ᴘᴀʀᴛʏ ᴋᴀʙ ᴍɪʟ ʀᴀʜɪ ʜᴀɪ? 🎂",
         options=["ᴋᴀʟ ᴘᴀᴋᴋᴀ 🍕", "ɪs ᴡᴇᴇᴋᴇɴᴅ 🎉", "ᴍᴀɪɴ ᴋᴀɴᴊᴏᴏs ʜᴏᴏɴ 😂"],
         is_anonymous=False,
     )
+
+    # 4. Interactive Password / Reply-Trigger
+    await asyncio.sleep(3)
+    event = asyncio.Event()
+    WAITING_FOR_REPLY[chat_id] = event
+    await client.send_message(
+        chat_id,
+        "ʟᴀsᴛ sᴜʀᴘʀɪsᴇ ᴜɴʟᴏᴄᴋ ᴋᴀʀɴᴇ ᴋᴇ ʟɪʏᴇ ᴇᴋ sɪᴍᴘʟᴇ sᴀᴡᴀᴀʟ:\n"
+        "ᴋʏᴀ ᴛᴜ ᴄʜᴜᴅᴀɪʟ ʜᴀɪ? (ʀᴇᴘʟʏ ᴍᴇɪɴ 'ʜᴀᴀɴ' ʏᴀ 'ɴᴀʜɪ' ʟɪᴋʜ)",
+    )
+    try:
+        # 5 min tak wait karega reply ke liye
+        await asyncio.wait_for(event.wait(), timeout=300)
+    except asyncio.TimeoutError:
+        WAITING_FOR_REPLY.pop(chat_id, None)
+
+    # 5. Mini Emoji Fireworks / Cake Animation (2.5 sec slow edits)
+    await asyncio.sleep(2)
+    fw_msg = await client.send_message(chat_id, FIREWORK_STEPS[0])
+    for frame in FIREWORK_STEPS[1:]:
+        await asyncio.sleep(2.5)
+        try:
+            await fw_msg.edit_text(frame)
+        except Exception:
+            pass
 
 
 @app.on_message(filters.me & filters.regex(r"^\.bday$"))
@@ -150,7 +218,7 @@ async def birthday_countdown(client: Client, message: Message):
 
     await client.send_message(
         "me",
-        f"✅ Reel-style Birthday countdown armed!\n"
+        f"✅ Birthday countdown armed!\n"
         f"• Intro: {(midnight - timedelta(minutes=10, seconds=12)).strftime('%I:%M:%S %p')} IST\n"
         f"• Start (10m): {(midnight - timedelta(minutes=10)).strftime('%I:%M:%S %p')} IST\n"
         f"• Finale: {midnight.strftime('%I:%M:%S %p')} IST",
@@ -187,6 +255,10 @@ async def birthday_countdown(client: Client, message: Message):
         await client.pin_chat_message(chat_id, final_msg.id, disable_notification=True)
     except Exception:
         pass
+    try:
+        await client.send_reaction(chat_id, final_msg.id, "🎉")
+    except Exception:
+        pass
 
     await sleep_until(midnight + timedelta(seconds=4))
     await client.send_message(
@@ -199,7 +271,7 @@ async def birthday_countdown(client: Client, message: Message):
         if vn and vn.voice:
             await client.send_voice(chat_id, vn.voice.file_id)
 
-    await asyncio.sleep(2)
+    await asyncio.sleep(3)
     await send_bonus_finale(client, chat_id)
 
 
@@ -208,7 +280,7 @@ async def birthday_test(client: Client, message: Message):
     chat_id = message.chat.id
     await message.delete()
 
-    # Phase 0: Intro
+    # Phase 0: Intro (3.5 sec slow edits)
     intro_msg = None
     for _, text in INTRO_STEPS:
         if intro_msg is None:
@@ -218,14 +290,14 @@ async def birthday_test(client: Client, message: Message):
                 await intro_msg.edit_text(text)
             except Exception:
                 pass
-        await asyncio.sleep(1.5)
+        await asyncio.sleep(3.5)
 
-    # Phase 1: 10m se 1.5m (1.5 sec gap mein fast test)
+    # Phase 1: 10m se 1.5m (fast test)
     for _, text in MINUTE_WISHES:
         await client.send_message(chat_id, text, parse_mode=enums.ParseMode.MARKDOWN)
         await asyncio.sleep(1.5)
 
-    # Phase 2: 85s se 15s (1 sec gap mein fast test)
+    # Phase 2: 85s se 15s (fast test)
     for _, text in FAST_WISHES:
         await client.send_message(chat_id, text)
         await asyncio.sleep(1)
@@ -235,7 +307,7 @@ async def birthday_test(client: Client, message: Message):
         await client.send_message(chat_id, text)
         await asyncio.sleep(0.8)
 
-    # Phase 4: Finale + Pin + Spoiler
+    # Phase 4: Finale + Pin + Reaction + Spoiler
     final_msg = await client.send_message(
         chat_id, FINAL_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
     )
@@ -243,14 +315,18 @@ async def birthday_test(client: Client, message: Message):
         await client.pin_chat_message(chat_id, final_msg.id, disable_notification=True)
     except Exception:
         pass
+    try:
+        await client.send_reaction(chat_id, final_msg.id, "🎉")
+    except Exception:
+        pass
 
-    await asyncio.sleep(2)
+    await asyncio.sleep(3)
     await client.send_message(
         chat_id, SPOILER_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
     )
 
-    # Phase 5: Scanner + Poll
-    await asyncio.sleep(2)
+    # Phase 5: Scanner + Backspace + Poll + Password + Fireworks
+    await asyncio.sleep(3)
     await send_bonus_finale(client, chat_id)
 
 
