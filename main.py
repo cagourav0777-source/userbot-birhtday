@@ -168,6 +168,64 @@ async def birthday_countdown(client: Client, message: Message):
 
 
 # Render free Web Service port-scan timeout rokne ke liye dummy server
+@app.on_message(filters.me & filters.regex(r"^\.bdaytest$"))
+async def birthday_test(client: Client, message: Message):
+    chat_id = message.chat.id
+    await message.delete()
+
+    # Phase 0: Intro
+    intro_msg = None
+    for _, text in INTRO_STEPS:
+        if intro_msg is None:
+            intro_msg = await client.send_message(chat_id, text)
+        else:
+            try:
+                await intro_msg.edit_text(text)
+            except Exception:
+                pass
+        await asyncio.sleep(1.5)
+
+    # Phase 1: 10m se 2m (1.5 sec gap mein fast test)
+    for _, text in MINUTE_WISHES:
+        await client.send_message(chat_id, text, parse_mode=enums.ParseMode.MARKDOWN)
+        await asyncio.sleep(1.5)
+
+    # Phase 2: 60s se 15s (1 sec gap mein fast test)
+    for _, text in FAST_WISHES:
+        await client.send_message(chat_id, text)
+        await asyncio.sleep(1)
+
+    # Phase 3: 10s se 1s live edit
+    countdown_msg = None
+    for sec_left, text in FINAL_COUNTDOWN:
+        if sec_left in (10, 5):
+            try:
+                await client.send_chat_action(chat_id, enums.ChatAction.TYPING)
+            except Exception:
+                pass
+        if countdown_msg is None:
+            countdown_msg = await client.send_message(chat_id, text)
+        else:
+            try:
+                await countdown_msg.edit_text(text)
+            except Exception:
+                pass
+        await asyncio.sleep(0.8)
+
+    # Phase 4: Finale + Pin + Spoiler
+    final_msg = await client.send_message(
+        chat_id, FINAL_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
+    )
+    try:
+        await client.pin_chat_message(chat_id, final_msg.id, disable_notification=True)
+    except Exception:
+        pass
+
+    await asyncio.sleep(2)
+    await client.send_message(
+        chat_id, SPOILER_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
+    )
+
 class Health(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
