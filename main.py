@@ -147,18 +147,7 @@ async def birthday_countdown(client: Client, message: Message):
     countdown_msg = None
     for sec_left, text in FINAL_COUNTDOWN:
         await sleep_until(midnight - timedelta(seconds=sec_left))
-        if sec_left in (10, 5):
-            try:
-                await client.send_chat_action(chat_id, enums.ChatAction.TYPING)
-            except Exception:
-                pass
-        if countdown_msg is None:
-            countdown_msg = await client.send_message(chat_id, text)
-        else:
-            try:
-                await countdown_msg.edit_text(text)
-            except Exception:
-                pass
+        await client.send_message(chat_id, text)
 
     await sleep_until(midnight)
     final_msg = await client.send_message(
