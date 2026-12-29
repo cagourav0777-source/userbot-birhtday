@@ -5,17 +5,22 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from zoneinfo import ZoneInfo
 
-from telethon import TelegramClient, events
-from telethon.sessions import StringSession
+from pyrogram import Client, enums, filters
+from pyrogram.types import Message
 
 API_ID = int(os.environ["API_ID"])
-API_HASH = os.environ["API_HASH"]
-STRING_SESSION = os.environ["STRING_SESSION"]
+API_HASH = os.environ["API_HASH"].strip()
+STRING_SESSION = os.environ["STRING_SESSION"].strip().strip('"').strip("'").strip("`")
 
 IST = ZoneInfo("Asia/Kolkata")
 VOICE_NOTE_MSG_ID = None  # Optional: Saved Messages se voice note message ID
 
-client = TelegramClient(StringSession(STRING_SESSION), API_ID, API_HASH)
+app = Client(
+    "bday_userbot",
+    api_id=API_ID,
+    api_hash=API_HASH,
+    session_string=STRING_SESSION,
+)
 
 INTRO_STEPS = [
     (12, "Connecting to Bestie Server... 📡"),
@@ -88,10 +93,10 @@ async def sleep_until(target_dt: datetime):
         await asyncio.sleep(min(remaining, 15.0))
 
 
-@client.on(events.NewMessage(outgoing=True, pattern=r"^\.bday$"))
-async def birthday_countdown(event):
-    chat_id = event.chat_id
-    await event.delete()
+@app.on_message(filters.me & filters.regex(r"^\.bday$"))
+async def birthday_countdown(client: Client, message: Message):
+    chat_id = message.chat.id
+    await message.delete()
 
     now = datetime.now(IST)
     midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -101,7 +106,7 @@ async def birthday_countdown(event):
         f"✅ Reel-style Birthday countdown armed!\n"
         f"• Intro: {(midnight - timedelta(minutes=10, seconds=12)).strftime('%I:%M:%S %p')} IST\n"
         f"• Start (10m): {(midnight - timedelta(minutes=10)).strftime('%I:%M:%S %p')} IST\n"
-        f"• Finale: {midnight.strftime('%I:%M:%S %p')} IST"
+        f"• Finale: {midnight.strftime('%I:%M:%S %p')} IST",
     )
 
     intro_msg = None
@@ -111,45 +116,53 @@ async def birthday_countdown(event):
             intro_msg = await client.send_message(chat_id, text)
         else:
             try:
-                await intro_msg.edit(text)
+                await intro_msg.edit_text(text)
             except Exception:
                 pass
 
     for sec_left, text in MINUTE_WISHES:
         await sleep_until(midnight - timedelta(seconds=sec_left))
-        await client.send_message(chat_id, text, parse_mode="md")
+        await client.send_message(chat_id, text, parse_mode=enums.ParseMode.MARKDOWN)
 
     for sec_left, text in FAST_WISHES:
         await sleep_until(midnight - timedelta(seconds=sec_left))
         await client.send_message(chat_id, text)
 
     countdown_msg = None
-    async with client.action(chat_id, "typing"):
-        for sec_left, text in FINAL_COUNTDOWN:
-            await sleep_until(midnight - timedelta(seconds=sec_left))
-            if countdown_msg is None:
-                countdown_msg = await client.send_message(chat_id, text)
-            else:
-                try:
-                    await countdown_msg.edit(text)
-                except Exception:
-                    pass
+    for sec_left, text in FINAL_COUNTDOWN:
+        await sleep_until(midnight - timedelta(seconds=sec_left))
+        if sec_left in (10, 5):
+            try:
+                await client.send_chat_action(chat_id, enums.ChatAction.TYPING)
+            except Exception:
+                pass
+        if countdown_msg is None:
+            countdown_msg = await client.send_message(chat_id, text)
+        else:
+            try:
+                await countdown_msg.edit_text(text)
+            except Exception:
+                pass
 
     await sleep_until(midnight)
-    final_msg = await client.send_message(chat_id, FINAL_MESSAGE, parse_mode="md")
+    final_msg = await client.send_message(
+        chat_id, FINAL_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
+    )
     try:
-        await client.pin_message(chat_id, final_msg, notify=False)
+        await client.pin_chat_message(chat_id, final_msg.id, disable_notification=True)
     except Exception:
         pass
 
     await sleep_until(midnight + timedelta(seconds=4))
-    await client.send_message(chat_id, SPOILER_MESSAGE, parse_mode="md")
+    await client.send_message(
+        chat_id, SPOILER_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
+    )
 
     if VOICE_NOTE_MSG_ID:
         await sleep_until(midnight + timedelta(seconds=8))
-        vn = await client.get_messages("me", ids=VOICE_NOTE_MSG_ID)
-        if vn:
-            await client.send_file(chat_id, vn.media, voice_note=True)
+        vn = await client.get_messages("me", VOICE_NOTE_MSG_ID)
+        if vn and vn.voice:
+            await client.send_voice(chat_id, vn.voice.file_id)
 
 
 # Render free Web Service port-scan timeout rokne ke liye dummy server
@@ -159,12 +172,13 @@ class Health(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b"OK")
 
+
 def run_server():
     port = int(os.environ.get("PORT", 10000))
     HTTPServer(("0.0.0.0", port), Health).serve_forever()
 
+
 if __name__ == "__main__":
     threading.Thread(target=run_server, daemon=True).start()
-    client.start()
-    print("Userbot running...")
-    client.run_until_disconnected()
+    print("Pyrogram Userbot running...")
+    app.run()
