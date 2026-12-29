@@ -33,57 +33,57 @@ INTRO_STEPS = [
 
 # Phase 1: 10 min se 2 min tak (9 messages)
 MINUTE_WISHES = [
-    (600, "10 min left — Happy Birthday in advance to the person who makes every ordinary day brighter! ✨🌙\n`[▓░░░░░░░░░] 10%`"),
-    (540, "9 min left — Happy Birthday to my favourite notification on Telegram. 🤍📩\n`[▓▓░░░░░░░░] 20%`"),
-    (480, "8 min left — Happy Birthday to someone genuinely kind, calm, and effortlessly special. 🫶🌿\n`[▓▓▓░░░░░░░] 30%`"),
-    (420, "7 min left — Happy Birthday! Talking to you is honestly the easiest part of my day. 🥹💬\n`[▓▓▓▓░░░░░░] 40%`"),
-    (360, "6 min left — Happy Birthday to the girl with the best vibe and the prettiest smile. 🌸🦋\n`[▓▓▓▓▓░░░░░] 50%`"),
-    (300, "5 min left — Happy Birthday to my comfort person. So glad we met online! 🫂✨\n`[▓▓▓▓▓▓░░░░] 60%`"),
-    (240, "4 min left — Happy Birthday, princess. Never change the way you care about people. 👑💖\n`[▓▓▓▓▓▓▓░░░] 70%`"),
-    (180, "3 min left — Happy Birthday! You deserve every bit of peace and happiness coming your way. 🕊️💫\n`[▓▓▓▓▓▓▓▓░░] 80%`"),
-    (120, "2 min left — Happy Birthday to someone truly rare. Really lucky to have you as my bestie. 💎🤍\n`[▓▓▓▓▓▓▓▓▓░] 90%`"),
+    (600, "10 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ɪɴ ᴀᴅᴠᴀɴᴄᴇ ᴛᴏ ᴛʜᴇ ᴘᴇʀsᴏɴ ᴡʜᴏ ᴍᴀᴋᴇs ᴇᴠᴇʀʏ ᴏʀᴅɪɴᴀʀʏ ᴅᴀʏ ʙʀɪɢʜᴛᴇʀ! ✨🌙\n`[▓░░░░░░░░░] 10%`"),
+    (540, "9 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴍʏ ғᴀᴠᴏᴜʀɪᴛᴇ ɴᴏᴛɪғɪᴄᴀᴛɪᴏɴ ᴏɴ ᴛᴇʟᴇɢʀᴀᴍ. 🤍📩\n`[▓▓░░░░░░░░] 20%`"),
+    (480, "8 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ sᴏᴍᴇᴏɴᴇ ɢᴇɴᴜɪɴᴇʟʏ ᴋɪɴᴅ, ᴄᴀʟᴍ, ᴀɴᴅ ᴇғғᴏʀᴛʟᴇssʟʏ sᴘᴇᴄɪᴀʟ. 🫶🌿\n`[▓▓▓░░░░░░░] 30%`"),
+    (420, "7 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ! ᴛᴀʟᴋɪɴɢ ᴛᴏ ʏᴏᴜ ɪs ʜᴏɴᴇsᴛʟʏ ᴛʜᴇ ᴇᴀsɪᴇsᴛ ᴘᴀʀᴛ ᴏғ ᴍʏ ᴅᴀʏ. 🥹💬\n`[▓▓▓▓░░░░░░] 40%`"),
+    (360, "6 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴛʜᴇ ɢɪʀʟ ᴡɪᴛʜ ᴛʜᴇ ʙᴇsᴛ ᴠɪʙᴇ ᴀɴᴅ ᴛʜᴇ ᴘʀᴇᴛᴛɪᴇsᴛ sᴍɪʟᴇ. 🌸🦋\n`[▓▓▓▓▓░░░░░] 50%`"),
+    (300, "5 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴄʜᴜᴅᴀɪʟ😂🤍. sᴏ ɢʟᴀᴅ ᴡᴇ ᴍᴇᴛ ᴏɴʟɪɴᴇ! 🫂✨\n`[▓▓▓▓▓▓░░░░] 60%`"),
+    (240, "4 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴘɢʟ 'ᴘʏᴀʀ sᴇ'. ɴᴇᴠᴇʀ ᴄʜᴀɴɢᴇ ᴛʜᴇ ᴡᴀʏ ʏᴏᴜ ᴄᴀʀᴇ ᴀʙᴏᴜᴛ ᴘᴇᴏᴘʟᴇ. 👑💖\n`[▓▓▓▓▓▓▓░░░] 70%`"),
+    (180, "3 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ! ʏᴏᴜ ᴅᴇsᴇʀᴠᴇ ᴇᴠᴇʀʏ ʙɪᴛ ᴏғ ᴘᴇᴀᴄᴇ ᴀɴᴅ ʜᴀᴘᴘɪɴᴇss ᴄᴏᴍɪɴɢ ʏᴏᴜʀ ᴡᴀʏ. 🕊️💫\n`[▓▓▓▓▓▓▓▓░░] 80%`"),
+    (120, "2 ᴍɪɴ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ sᴏᴍᴇᴏɴᴇ ᴛʀᴜʟʏ ʀᴀʀᴇ. ʀᴇᴀʟʟʏ ʟᴜᴄᴋʏ ᴛᴏ ʜᴀᴠᴇ ʏᴏᴜ ᴀs ᴍʏ ʙᴇsᴛɪᴇ. 💎🤍\n`[▓▓▓▓▓▓▓▓▓░] 90%`"),
 ]
 
 # Phase 2: Last 1 minute — har 5 second mein naya message (10 messages)
 FAST_WISHES = [
-    (60, "1 min left — Almost time! Your special day is about to begin... ⏳🔥"),
-    (55, "55 sec left — Happy Birthday to my favourite human! 🫶✨"),
-    (50, "50 sec left — Happy Birthday, princess! 👑🌷"),
-    (45, "45 sec left — You have the prettiest heart, genuinely! 💖🦋"),
-    (40, "40 sec left — Happy Birthday to my safest space! 🧸🤍"),
-    (35, "35 sec left — Thank you for always being so real with me! 🌟💬"),
-    (30, "30 sec left — Happy Birthday! Stay this magical always. 🪄✨"),
-    (25, "25 sec left — No one matches your vibe, seriously! 💎👑"),
-    (20, "20 sec left — Happy Birthday to the sweetest soul! 🎀💫"),
-    (15, "15 sec left — Get ready... the best day starts in seconds! ⏳🎉"),
+    (60, "1 ᴍɪɴ ʟᴇғᴛ — ᴀʟᴍᴏsᴛ ᴛɪᴍᴇ! ʏᴏᴜʀ sᴘᴇᴄɪᴀʟ ᴅᴀʏ ɪs ᴀʙᴏᴜᴛ ᴛᴏ ʙᴇɢɪɴ... ⏳🔥"),
+    (55, "55 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴍʏ ғᴀᴠᴏᴜʀɪᴛᴇ ʜᴜᴍᴀɴ! 🫶✨"),
+    (50, "50 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴘʀɪɴᴄᴇss! 👑🌷"),
+    (45, "45 sᴇᴄ ʟᴇғᴛ — ʏᴏᴜ ʜᴀᴠᴇ ᴛʜᴇ ᴘʀᴇᴛᴛɪᴇsᴛ ʜᴇᴀʀᴛ, ɢᴇɴᴜɪɴᴇʟʏ! 💖🦋"),
+    (40, "40 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴍʏ sᴀғᴇsᴛ sᴘᴀᴄᴇ! 🧸🤍"),
+    (35, "35 sᴇᴄ ʟᴇғᴛ — ᴛʜᴀɴᴋ ʏᴏᴜ ғᴏʀ ᴀʟᴡᴀʏs ʙᴇɪɴɢ sᴏ ʀᴇᴀʟ ᴡɪᴛʜ ᴍᴇ! 🌟💬"),
+    (30, "30 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ! sᴛᴀʏ ᴛʜɪs ᴍᴀɢɪᴄᴀʟ ᴀʟᴡᴀʏs. 🪄✨"),
+    (25, "25 sᴇᴄ ʟᴇғᴛ — ɴᴏ ᴏɴᴇ ᴍᴀᴛᴄʜᴇs ʏᴏᴜʀ ᴠɪʙᴇ, sᴇʀɪᴏᴜsʟʏ! 💎👑"),
+    (20, "20 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴛʜᴇ sᴡᴇᴇᴛᴇsᴛ sᴏᴜʟ! 🎀💫"),
+    (15, "15 sᴇᴄ ʟᴇғᴛ — ɢᴇᴛ ʀᴇᴀᴅʏ... ᴛʜᴇ ʙᴇsᴛ ᴅᴀʏ sᴛᴀʀᴛs ɪɴ sᴇᴄᴏɴᴅs! ⏳🎉"),
 ]
 
 # Phase 3: Last 10 sec live edit (FloodWait se bachne ke liye)
 FINAL_COUNTDOWN = [
-    (10, "10 sec left — Happy Birthday, favourite person! 🫶✨"),
-    (9,  "9 sec left — Happy Birthday, pretty soul! 🌸💫"),
-    (8,  "8 sec left — Happy Birthday, my bestie! 🫂🤍"),
-    (7,  "7 sec left — Happy Birthday, stay happy always! 😊🌈"),
-    (6,  "6 sec left — Happy Birthday, you're truly special! 💎✨"),
-    (5,  "5 sec left — Happy Birthday, princess! 👑💗"),
-    (4,  "4 sec left — Happy Birthday, keep shining! 🌟🦋"),
-    (3,  "3 sec left — Happy Birthday, so grateful for you! 🥹🤍"),
-    (2,  "2 sec left — Happy Birthday... ⏳💓"),
-    (1,  "1 sec left — Here we go! 🎉✨"),
+    (10, "10 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ғᴀᴠᴏᴜʀɪᴛᴇ ᴘᴇʀsᴏɴ! 🫶✨"),
+    (9,  "9 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴘʀᴇᴛᴛʏ sᴏᴜʟ! 🌸💫"),
+    (8,  "8 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴍʏ ʙᴇsᴛɪᴇ! 🫂🤍"),
+    (7,  "7 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, sᴛᴀʏ ʜᴀᴘᴘʏ ᴀʟᴡᴀʏs! 😊🌈"),
+    (6,  "6 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ʏᴏᴜ'ʀᴇ ᴛʀᴜʟʏ sᴘᴇᴄɪᴀʟ! 💎✨"),
+    (5,  "5 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴘʀɪɴᴄᴇss! 👑💗"),
+    (4,  "4 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴋᴇᴇᴘ sʜɪɴɪɴɢ! 🌟🦋"),
+    (3,  "3 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, sᴏ ɢʀᴀᴛᴇғᴜʟ ғᴏʀ ʏᴏᴜ! 🥹🤍"),
+    (2,  "2 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ... ⏳💓"),
+    (1,  "1 sᴇᴄ ʟᴇғᴛ — ʜᴇʀᴇ ᴡᴇ ɢᴏ! 🎉✨"),
 ]
 
 FINAL_MESSAGE = (
     "ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴘʀɪɴᴄᴇss 👑🎂\n"
-    "`[▓▓▓▓▓▓▓▓▓▓] 100% — UNLOCKED! 🎉`\n\n"
-    "We met online, and somehow you became one of the best and most special people in my life. "
-    "Thank you for all the laughs, the late talks, and just being your genuine self. 🫂💫\n\n"
-    "I hope this new year brings you endless peace, good health, and everything your heart quietly wishes for. "
-    "Always stay happy — you deserve the very best! 🤍🌸"
+    "`[▓▓▓▓▓▓▓▓▓▓] 100% — ᴜɴʟᴏᴄᴋᴇᴅ! 🎉`\n\n"
+    "ᴡᴇ ᴍᴇᴛ ᴏɴʟɪɴᴇ, ᴀɴᴅ sᴏᴍᴇʜᴏᴡ ʏᴏᴜ ʙᴇᴄᴀᴍᴇ ᴏɴᴇ ᴏғ ᴛʜᴇ ʙᴇsᴛ ᴀɴᴅ ᴍᴏsᴛ sᴘᴇᴄɪᴀʟ ᴘᴇᴏᴘʟᴇ ɪɴ ᴍʏ ʟɪғᴇ. "
+    "ᴛʜᴀɴᴋ ʏᴏᴜ ғᴏʀ ᴀʟʟ ᴛʜᴇ ʟᴀᴜɢʜs, ᴛʜᴇ ʟᴀᴛᴇ ᴛᴀʟᴋs, ᴀɴᴅ ᴊᴜsᴛ ʙᴇɪɴɢ ʏᴏᴜʀ ɢᴇɴᴜɪɴᴇ sᴇʟғ. 🫂💫\n\n"
+    "ɪ ʜᴏᴘᴇ ᴛʜɪs ɴᴇᴡ ʏᴇᴀʀ ʙʀɪɴɢs ʏᴏᴜ ᴇɴᴅʟᴇss ᴘᴇᴀᴄᴇ, ɢᴏᴏᴅ ʜᴇᴀʟᴛʜ, ᴀɴᴅ ᴇᴠᴇʀʏᴛʜɪɴɢ ʏᴏᴜʀ ʜᴇᴀʀᴛ ǫᴜɪᴇᴛʟʏ ᴡɪsʜᴇs ғᴏʀ. "
+    "ᴀʟᴡᴀʏs sᴛᴀʏ ʜᴀᴘᴘʏ — ʏᴏᴜ ᴅᴇsᴇʀᴠᴇ ᴛʜᴇ ᴠᴇʀʏ ʙᴇsᴛ! 🤍🌸"
 )
 
 SPOILER_MESSAGE = (
-    "|| One promise for this year: no matter how busy life gets, I'm always just one message away. "
-    "Treat pending hai yaad rakhna! 🍕✨ ||"
+    "|| ᴏɴᴇ ᴘʀᴏᴍɪsᴇ ғᴏʀ ᴛʜɪs ʏᴇᴀʀ: ɴᴏ ᴍᴀᴛᴛᴇʀ ʜᴏᴡ ʙᴜsʏ ʟɪғᴇ ɢᴇᴛs, ɪ'ᴍ ᴀʟᴡᴀʏs ᴊᴜsᴛ ᴏɴᴇ ᴍᴇssᴀɢᴇ ᴀᴡᴀʏ. "
+    "ᴛʀᴇᴀᴛ ᴘᴇɴᴅɪɴɢ ʜᴀɪ ʏᴀᴀᴅ ʀᴀᴋʜɴᴀ! 🍕✨ ||"
 )
 
 
