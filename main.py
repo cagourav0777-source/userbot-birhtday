@@ -144,7 +144,6 @@ async def birthday_countdown(client: Client, message: Message):
         await sleep_until(midnight - timedelta(seconds=sec_left))
         await client.send_message(chat_id, text)
 
-    countdown_msg = None
     for sec_left, text in FINAL_COUNTDOWN:
         await sleep_until(midnight - timedelta(seconds=sec_left))
         await client.send_message(chat_id, text)
@@ -198,21 +197,9 @@ async def birthday_test(client: Client, message: Message):
         await client.send_message(chat_id, text)
         await asyncio.sleep(1)
 
-    # Phase 3: 10s se 1s live edit
-    countdown_msg = None
-    for sec_left, text in FINAL_COUNTDOWN:
-        if sec_left in (10, 5):
-            try:
-                await client.send_chat_action(chat_id, enums.ChatAction.TYPING)
-            except Exception:
-                pass
-        if countdown_msg is None:
-            countdown_msg = await client.send_message(chat_id, text)
-        else:
-            try:
-                await countdown_msg.edit_text(text)
-            except Exception:
-                pass
+    # Phase 3: 10s se 1s (alag-alag messages)
+    for _, text in FINAL_COUNTDOWN:
+        await client.send_message(chat_id, text)
         await asyncio.sleep(0.8)
 
     # Phase 4: Finale + Pin + Spoiler
