@@ -64,7 +64,7 @@ FAST_WISHES = [
     (55, "55 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴍʏ ғᴀᴠᴏᴜʀɪᴛᴇ ʜᴜᴍᴀɴ! 🫶✨"),
     (50, "50 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴘʀɪɴᴄᴇss! 👑🌷"),
     (45, "45 sᴇᴄ ʟᴇғᴛ — ʏᴏᴜ ʜᴀᴠᴇ ᴛʜᴇ ᴘʀᴇᴛᴛɪᴇsᴛ ʜᴇᴀʀᴛ, ɢᴇɴᴜɪɴᴇʟʏ! 💖🦋"),
-    (40, "40 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ sᴀғᴇsᴛ sᴘᴀᴄᴇ! 🧸🤍"),
+    (40, "40 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴏ ᴍʏ sᴀғᴇsᴛ sᴘᴀᴄᴇ! 🧸🤍"),
     (35, "35 sᴇᴄ ʟᴇғᴛ — ᴛʜᴀɴᴋ ʏᴏᴜ ғᴏʀ ᴀʟᴡᴀʏs ʙᴇɪɴɢ sᴏ ʀᴇᴀʟ ᴡɪᴛʜ ᴍᴇ! 🌟💬"),
     (30, "30 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ! sᴛᴀʏ ᴛʜɪs ᴍᴀɢɪᴄᴀʟ ᴀʟᴡᴀʏs. 🪄✨"),
     (25, "25 sᴇᴄ ʟᴇғᴛ — ɴᴏ ᴏɴᴇ ᴍᴀᴛᴄʜᴇs ʏᴏᴜʀ ᴠɪʙᴇ, sᴇʀɪᴏᴜsʟʏ! 💎👑"),
@@ -72,7 +72,7 @@ FAST_WISHES = [
     (15, "15 sᴇᴄ ʟᴇғᴛ — ɢᴇᴛ ʀᴇᴀᴅʏ... ᴛʜᴇ ʙᴇsᴛ ᴅᴀʏ sᴛᴀʀᴛs ɪɴ sᴇᴄᴏɴᴅs! ⏳🎉"),
 ]
 
-# Phase 3: Last 10 sec live edit (FloodWait se bachne ke liye)
+# Phase 3: Last 10 sec (alag-alag messages)
 FINAL_COUNTDOWN = [
     (10, "10 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ғᴀᴠᴏᴜʀɪᴛᴇ ᴘᴇʀsᴏɴ! 🫶✨"),
     (9,  "9 sᴇᴄ ʟᴇғᴛ — ʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ, ᴘʀᴇᴛᴛʏ sᴏᴜʟ! 🌸💫"),
@@ -100,6 +100,15 @@ SPOILER_MESSAGE = (
     "ᴛʀᴇᴀᴛ ᴘᴇɴᴅɪɴɢ ʜᴀɪ ʏᴀᴀᴅ ʀᴀᴋʜɴᴀ! 🍕✨ ||"
 )
 
+# Phase 5: Live Chudail Scanner Animation
+SCAN_STEPS = [
+    "`[▓░░░░] 20%` sᴄᴀɴɴɪɴɢ ᴛᴀɴᴜ...",
+    "`[▓▓░░░] 45%` ᴄʜᴇᴄᴋɪɴɢ ᴅɪᴍᴀᴀɢ... `ɴᴏᴛ ғᴏᴜɴᴅ` 😂",
+    "`[▓▓▓░░] 70%` ᴅʀᴀᴍᴀ ʟᴇᴠᴇʟ... `99%` 🔥",
+    "`[▓▓▓▓░] 90%` ᴠɪʙᴇ & ғʀɪᴇɴᴅsʜɪᴘ... `ᴛᴏᴘ ᴛɪᴇʀ` ✨",
+    "`[▓▓▓▓▓] 100%` ʀᴇsᴜʟᴛ: `ᴄᴇʀᴛɪғɪᴇᴅ ᴄʜᴜᴅᴀɪʟ 🏅`\nʜᴀᴘᴘʏ ʙɪʀᴛʜᴅᴀʏ ᴛᴀɴᴜ!",
+]
+
 
 async def sleep_until(target_dt: datetime):
     while True:
@@ -107,6 +116,28 @@ async def sleep_until(target_dt: datetime):
         if remaining <= 0:
             break
         await asyncio.sleep(min(remaining, 15.0))
+
+
+async def send_bonus_finale(client: Client, chat_id: int):
+    # Live Chudail Scanner
+    scan_msg = await client.send_message(
+        chat_id, SCAN_STEPS[0], parse_mode=enums.ParseMode.MARKDOWN
+    )
+    for step in SCAN_STEPS[1:]:
+        await asyncio.sleep(1.5)
+        try:
+            await scan_msg.edit_text(step, parse_mode=enums.ParseMode.MARKDOWN)
+        except Exception:
+            pass
+
+    # Fun Birthday Poll
+    await asyncio.sleep(2)
+    await client.send_poll(
+        chat_id,
+        question="ʙɪʀᴛʜᴅᴀʏ ᴘᴀʀᴛʏ ᴋᴀʙ ᴍɪʟ ʀᴀʜɪ ʜᴀɪ? 🎂",
+        options=["ᴋᴀʟ ᴘᴀᴋᴋᴀ 🍕", "ɪs ᴡᴇᴇᴋᴇɴᴅ 🎉", "ᴍᴀɪɴ ᴋᴀɴᴊᴏᴏs ʜᴏᴏɴ 😂"],
+        is_anonymous=False,
+    )
 
 
 @app.on_message(filters.me & filters.regex(r"^\.bday$"))
@@ -168,8 +199,10 @@ async def birthday_countdown(client: Client, message: Message):
         if vn and vn.voice:
             await client.send_voice(chat_id, vn.voice.file_id)
 
+    await asyncio.sleep(2)
+    await send_bonus_finale(client, chat_id)
 
-# Render free Web Service port-scan timeout rokne ke liye dummy server
+
 @app.on_message(filters.me & filters.regex(r"^\.bdaytest$"))
 async def birthday_test(client: Client, message: Message):
     chat_id = message.chat.id
@@ -187,12 +220,12 @@ async def birthday_test(client: Client, message: Message):
                 pass
         await asyncio.sleep(1.5)
 
-    # Phase 1: 10m se 2m (1.5 sec gap mein fast test)
+    # Phase 1: 10m se 1.5m (1.5 sec gap mein fast test)
     for _, text in MINUTE_WISHES:
         await client.send_message(chat_id, text, parse_mode=enums.ParseMode.MARKDOWN)
         await asyncio.sleep(1.5)
 
-    # Phase 2: 60s se 15s (1 sec gap mein fast test)
+    # Phase 2: 85s se 15s (1 sec gap mein fast test)
     for _, text in FAST_WISHES:
         await client.send_message(chat_id, text)
         await asyncio.sleep(1)
@@ -216,6 +249,12 @@ async def birthday_test(client: Client, message: Message):
         chat_id, SPOILER_MESSAGE, parse_mode=enums.ParseMode.MARKDOWN
     )
 
+    # Phase 5: Scanner + Poll
+    await asyncio.sleep(2)
+    await send_bonus_finale(client, chat_id)
+
+
+# Render free Web Service port-scan timeout rokne ke liye dummy server
 class Health(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
